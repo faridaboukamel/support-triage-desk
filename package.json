@@ -9,14 +9,15 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "concurrently -k -n api,web \"tsx watch --env-file-if-exists=.env src/server/index.ts\" \"vite\"",
+    "dev": "concurrently -k -n api,web \"tsx watch --disable-warning=ExperimentalWarning src/server/index.ts\" \"vite\"",
     "build": "vite build",
-    "start": "tsx --env-file-if-exists=.env src/server/index.ts",
-    "seed": "tsx --env-file-if-exists=.env src/server/seed.ts",
-    "evaluate": "tsx --env-file-if-exists=.env scripts/evaluate.ts",
+    "start": "tsx --disable-warning=ExperimentalWarning src/server/index.ts",
+    "seed": "tsx --disable-warning=ExperimentalWarning src/server/seed.ts",
+    "evaluate": "tsx --disable-warning=ExperimentalWarning scripts/evaluate.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "screenshots": "tsx --disable-warning=ExperimentalWarning scripts/screenshots.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
@@ -27,6 +28,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
     "@playwright/test": "^1.66.1",
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.8",

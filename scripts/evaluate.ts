@@ -1,3 +1,4 @@
+import '../src/server/env.ts'
 import { createClaudeModel } from '../src/server/claude.ts'
 import { loadArticles, loadHoldout, loadSeedTickets, type LabelledTicket } from '../src/server/data.ts'
 import { createSearch } from '../src/server/search.ts'
